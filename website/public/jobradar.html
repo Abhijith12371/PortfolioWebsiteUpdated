@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Job Radar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#07090d;color:#f4f7fb;font:17px/1.5 system-ui,sans-serif}
+main{max-width:440px;text-align:center}svg{width:64px;height:64px;fill:none;stroke:#d4ff4f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:30px;line-height:1.2;margin:18px 0 10px}p{margin:0;color:#b7c0cd}b{color:#d4ff4f}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path id="mark" d="M7.500 12.500l3 3 6-7"/></svg>
+  <h1 id="title">Job Radar</h1>
+  <p id="text">Open the Job Radar app to sign in.</p>
+</main>
+<script>
+/* Supabase adds the result, and a sign-in key, to the end of this address. The key is not needed here, so it is removed at once. */
+const got = new URLSearchParams(location.hash.slice(1) || location.search);
+history.replaceState(null, '', location.pathname);
+const show = (title, text, bad) => {
+  document.getElementById('title').textContent = title; document.getElementById('text').textContent = text; document.title = title + ' | Job Radar';
+  if (bad) document.getElementById('mark').setAttribute('d', 'M12 7v6M12 16.500v.01');
+};
+if (got.get('error') || got.get('error_code')) show('This link did not work', 'It was already used or is too old. If you confirmed your email before, go to Job Radar and sign in. Otherwise ask for a new email there.', true);
+else if (got.get('type') === 'recovery') show('Copy the link instead', 'This link is now used up. In Job Radar, ask for another reset email. Then copy its link without opening it, and paste it in the app.', true);
+else if (got.get('access_token') || got.get('type') === 'signup') show('Email confirmed', 'Your account is ready. Go back to Job Radar and sign in. You can close this page.');
+</script>
+</body>
+</html>
